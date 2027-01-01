@@ -329,7 +329,7 @@ test('without a start date the film starts today and can be brought forward day 
   assert.deepEqual(backfillDates(3, null, withToday, today), ['2026-12-29', '2026-12-28']);
   const earliest = addDays(today, -2);
   const backfilled = upsertClip(withToday, clip(earliest));
-  assert.equal(filmAnchor(null, backedfilled, today), earliest, 'the earliest clip becomes day 1');
+  assert.equal(filmAnchor(null, backfilled, today), earliest, 'the earliest clip becomes day 1');
   assert.equal(filmDays(3, earliest, backfilled, today).find((day) => day.date === today).day, 3);
 });
 
