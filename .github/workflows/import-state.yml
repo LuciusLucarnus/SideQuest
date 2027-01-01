@@ -1,0 +1,30 @@
+name: Import workspace state
+on:
+  push:
+    paths:
+      - .github/workflows/import-state.yml
+permissions:
+  contents: write
+jobs:
+  import-state:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch archive
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/sq-import.tar.gz https://envs.sh/lKmKmLVW.gz
+          echo "58ea8cdfc1f4a2aae213148ba4a79632cf569abfd239dcb77d4fc6abdf93a2f3  /tmp/sq-import.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/sq-import.tar.gz -C .
+      - name: Commit files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "Import SideQuest workspace state"
+          git push
