@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "SideQuest",
+    "slug": "sidequest",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F3F0E8",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "SideQuest",
+      "shortName": "SideQuest",
+      "themeColor": "#0D1411",
+      "backgroundColor": "#0D1411"
+    },
+    "plugins": [
+      "expo-sharing",
+      "expo-notifications",
+      "expo-video",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "SideQuest braucht die Kamera, um Clips für deinen Quest-Film aufzunehmen.",
+          "microphonePermission": "SideQuest braucht das Mikrofon für den Ton deiner Quest-Clips.",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "SideQuest braucht Zugriff auf deine Galerie, damit du einen Clip für deinen Quest-Film wählen kannst."
+        }
+      ]
+    ]
+  }
+}
